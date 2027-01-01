@@ -1,5 +1,7 @@
 # SetCast
 
+![SetCast banner: a record, level meters and signal arcs](branding/setcast-banner-readme.jpg)
+
 Stream DJ sets from an Android phone or tablet to Mixcloud Live, or any RTMP server. Needs Android 10 or later.
 
 ![SetCast on a tablet during a set, with level meters, the picture and a tracklist](exports/manual/v0.1.0/screenshots/tablet-18-marked.png)
@@ -52,7 +54,7 @@ Needs JDK 21 and Android SDK platform 37.0.
 The **Help** tab is `ui/HelpScreen.kt`, with pictures in `res/drawable-nodpi` (phone) and `res/drawable-sw600dp-nodpi` (tablet). The user guide is in `exports/manual`. Update both when a label or step changes.
 
 ## Code map
-`stream/` engine, service and reconnect rules · `audio/` capture, limiter, meters · `video/` picture sources and overlay · `record/` recording and MP4 conversion · `data/` settings and encrypted keys · `ui/` screens (all colours and type in `Theme.kt`)
+`stream/` engine, service and reconnect rules · `audio/` capture, limiter, meters · `video/` picture sources and overlay · `record/` recording and MP4 conversion · `data/` settings and encrypted keys · `ui/` screens (all colours and type in `Theme.kt`) · `branding/` original logo and banner
 
 ## Licence
 Apache 2.0 with the Commons Clause; see [LICENSE](LICENSE). In short:

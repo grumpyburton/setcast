@@ -3,9 +3,9 @@
   "versions": [
     {
       "version": "v0.1.0",
-      "date": "2026-12-31",
-      "git_ref": "5697bf8",
-      "note": "Built with the Help section and artwork crash fix, uncommitted on top of git_ref.",
+      "date": "2027-01-02",
+      "git_ref": "d16bbeb",
+      "note": "Built with the new logo and app icon, uncommitted on top of git_ref.",
       "sections": [
         "About this guide",
         "What SetCast does",
@@ -25,7 +25,9 @@
         "new": [
           "First edition",
           "Help section in the app",
-          "YouTube as a picture source"
+          "YouTube as a picture source",
+          "Idle preview pauses to save battery",
+          "New logo and app icon"
         ],
         "changed": [],
         "fixed": [

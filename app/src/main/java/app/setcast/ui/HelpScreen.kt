@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -168,7 +169,7 @@ fun HelpScreen(layout: Layout) {
     val current = selected ?: if (layout == Layout.TABLET) 0 else null
     ListDetail(layout, current != null, { selected = null }, list = {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), Arrangement.spacedBy(8.dp)) {
-            Text("Help", style = MaterialTheme.typography.headlineSmall)
+            HelpHeader()
             topics.forEachIndexed { i, topic ->
                 Surface(
                     onClick = { selected = i }, shape = MaterialTheme.shapes.medium,
@@ -186,6 +187,21 @@ fun HelpScreen(layout: Layout) {
             }
         }
     }, detail = { current?.let { key(it) { TopicDetail(topics[it], layout) { selected = null } } } })
+}
+
+@Composable
+private fun HelpHeader() {
+    val context = LocalContext.current
+    val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+        // The record is nearly black, so the logo needs a light tile.
+        Image(
+            painterResource(R.drawable.logo), null,
+            Modifier.size(36.dp).clip(MaterialTheme.shapes.small).background(MaterialTheme.colorScheme.onSurface),
+        )
+        Text("Help", Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
+        Hint("SetCast $version")
+    }
 }
 
 @Composable

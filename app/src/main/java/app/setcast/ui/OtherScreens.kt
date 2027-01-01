@@ -6,6 +6,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -24,7 +25,10 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -32,6 +36,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.setcast.R
 import app.setcast.SetCastApp
 import app.setcast.data.*
 import app.setcast.video.Artwork
@@ -381,6 +386,12 @@ fun Onboarding(app: SetCastApp, actions: Actions, micGranted: Boolean) {
         ) {
             when (step) {
                 0 -> {
+                    // Short windows, such as a phone held sideways, get a smaller banner so the button stays in view.
+                    val short = LocalConfiguration.current.screenHeightDp < 480
+                    Image(
+                        painterResource(R.drawable.banner), "SetCast",
+                        Modifier.heightIn(max = if (short) 56.dp else 220.dp).clip(MaterialTheme.shapes.medium),
+                    )
                     Text("Stream your set to Mixcloud", style = MaterialTheme.typography.headlineMedium)
                     Text("SetCast needs the microphone permission for every audio input, including USB mixers. Notifications show when you're live.")
                     BigButton("Allow and continue") { actions.askPermissions() }
