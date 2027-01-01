@@ -1,0 +1,368 @@
+/* ============================================================================
+   manual.css — base stylesheet for generated user manuals.
+   Project-agnostic. Override the --m-* variables below in a sibling brand.css
+   (loaded after this file) to make the manual match the application.
+
+   Brand variables you are expected to override:
+     --m-primary          dark brand colour: cover panel, headings, rules
+     --m-on-primary       text on the primary colour
+     --m-accent           accent / CTA colour: callouts, links on hover
+     --m-ink              body text
+     --m-muted            secondary text, captions
+     --m-page             page background (screen only)
+     --m-surface          card / figure background
+     --m-inset            subtle inset panel (notes, table headers)
+     --m-border           hairlines
+     --m-warn-bg / --m-warn-fg / --m-warn-border    warning notes
+     --m-font-display     headings + cover
+     --m-font-body        everything else
+     --m-radius           corner radius
+   ========================================================================= */
+
+:root {
+  --m-primary: #23303a;
+  --m-on-primary: #f2f4f5;
+  --m-accent: #8a6d2f;
+  --m-ink: #22282c;
+  --m-muted: #6b7379;
+  --m-page: #f6f6f4;
+  --m-surface: #ffffff;
+  --m-inset: #f0f1ef;
+  --m-border: #dcdedc;
+  --m-warn-bg: #f7efe0;
+  --m-warn-fg: #7a5c1e;
+  --m-warn-border: #e4d3ad;
+  --m-font-display: Georgia, "Times New Roman", serif;
+  --m-font-body: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --m-radius: 12px;
+
+  --m-measure: 34rem;      /* comfortable reading width for body copy */
+  --m-page-w: 210mm;
+}
+
+/* --- reset ------------------------------------------------------------- */
+
+* { box-sizing: border-box; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  margin: 0;
+  background: var(--m-page);
+  color: var(--m-ink);
+  font-family: var(--m-font-body);
+  font-size: 11pt;
+  line-height: 1.62;
+}
+
+/* On screen the manual reads as a stack of A4 pages; in print the @page rule
+   supplies the margins instead, so the wrapper collapses to full width. */
+.page {
+  width: var(--m-page-w);
+  margin: 0 auto;
+  padding: 22mm 20mm 20mm;
+  background: var(--m-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.09);
+}
+
+p { margin: 0 0 0.85em; max-width: var(--m-measure); }
+b, strong { font-weight: 600; }
+a { color: var(--m-primary); text-decoration: none; border-bottom: 1px solid var(--m-border); }
+a:hover { color: var(--m-accent); }
+
+/* --- headings ---------------------------------------------------------- */
+
+h1, h2, h3, h4 {
+  font-family: var(--m-font-display);
+  color: var(--m-primary);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 21pt;
+  margin: 0 0 0.5em;
+  padding-bottom: 0.28em;
+  border-bottom: 2px solid var(--m-primary);
+  break-before: page;
+  break-after: avoid;
+}
+h2:first-of-type { break-before: avoid; }
+
+h3 {
+  font-size: 14.5pt;
+  margin: 1.9em 0 0.55em;
+  break-after: avoid;
+}
+
+h4 {
+  font-size: 11.5pt;
+  font-family: var(--m-font-body);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin: 1.4em 0 0.4em;
+  break-after: avoid;
+}
+
+/* Section numbers injected by the template script. */
+.num { color: var(--m-accent); font-variant-numeric: tabular-nums; }
+h2 .num { margin-right: 0.5rem; }
+h3 .num { margin-right: 0.45rem; font-size: 0.9em; }
+
+/* --- cover ------------------------------------------------------------- */
+
+.cover {
+  background: var(--m-primary);
+  color: var(--m-on-primary);
+  min-height: 247mm;
+  padding: 34mm 22mm;
+  display: flex;
+  flex-direction: column;
+  break-after: page;
+}
+.cover__logo { max-height: 54px; max-width: 240px; margin-bottom: auto; }
+.cover__eyebrow {
+  font-size: 10.5pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  margin-bottom: 0.9rem;
+}
+.cover__title {
+  font-family: var(--m-font-display);
+  font-size: 40pt;
+  line-height: 1.08;
+  margin: 0 0 0.4em;
+  color: var(--m-on-primary);
+}
+.cover__sub { font-size: 13pt; opacity: 0.85; max-width: 24rem; }
+.cover__meta {
+  margin-top: 2.6rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 10.5pt;
+  opacity: 0.85;
+}
+.cover__meta span { margin-right: 1.6rem; }
+
+/* --- contents ---------------------------------------------------------- */
+
+.toc { break-after: page; }
+.toc h2 { break-before: avoid; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc > ol > li { margin-top: 0.75rem; }
+.toc a { border: 0; display: flex; gap: 0.6rem; }
+.toc .toc__n { color: var(--m-accent); min-width: 2.4rem; font-variant-numeric: tabular-nums; }
+.toc__l2 > a { font-family: var(--m-font-display); font-size: 12.5pt; color: var(--m-primary); }
+.toc ol ol { margin: 0.25rem 0 0 2.9rem; }
+.toc__l3 { font-size: 10.5pt; }
+.toc__l3 > a { color: var(--m-ink); }
+.toc__l3 .toc__n { min-width: 2.6rem; }
+
+/* --- steps ------------------------------------------------------------- */
+
+/* A list that continues an earlier one sets its own start:
+   <ol class="steps" style="counter-reset: step 2"> resumes at 3. The HTML
+   `start` attribute has no effect on a CSS counter. */
+ol.steps {
+  counter-reset: step;
+  list-style: none;
+  margin: 1em 0 1.2em;
+  padding: 0;
+  max-width: var(--m-measure);
+}
+ol.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.3rem;
+  margin-bottom: 0.7em;
+  break-inside: avoid;
+}
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.08em;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  background: var(--m-primary);
+  color: var(--m-on-primary);
+  font-family: var(--m-font-body);
+  font-size: 9.5pt;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+b.ui {
+  font-weight: 600;
+  color: var(--m-primary);
+  white-space: nowrap;
+}
+
+code.input, kbd {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--m-inset);
+  border: 1px solid var(--m-border);
+  border-radius: 5px;
+  padding: 0.08em 0.38em;
+}
+kbd { box-shadow: 0 1px 0 var(--m-border); }
+
+/* --- notes ------------------------------------------------------------- */
+
+.note {
+  background: var(--m-inset);
+  border-left: 3px solid var(--m-accent);
+  border-radius: 0 var(--m-radius) var(--m-radius) 0;
+  padding: 0.75rem 1rem;
+  margin: 1em 0 1.2em;
+  font-size: 10.5pt;
+  max-width: var(--m-measure);
+  break-inside: avoid;
+}
+.note p:last-child { margin-bottom: 0; }
+.note--warn {
+  background: var(--m-warn-bg);
+  border-left-color: var(--m-warn-fg);
+  color: var(--m-warn-fg);
+}
+
+/* --- figures ----------------------------------------------------------- */
+
+/* The callout markers are positioned against .shot__img, not the figure, so
+   their percentages resolve against the image alone. If they resolved against
+   the figure the caption's height would shift every marker — and by a
+   different amount for every figure. */
+figure.shot {
+  margin: 1.3em 0 1.6em;
+  break-inside: avoid;
+}
+.shot__img { position: relative; display: block; }
+figure.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--m-border);
+  border-radius: var(--m-radius);
+  background: var(--m-surface);
+}
+figure.shot figcaption {
+  margin-top: 0.55rem;
+  font-size: 9.5pt;
+  color: var(--m-muted);
+  line-height: 1.5;
+}
+
+/* Numbered markers positioned over the screenshot with inline left/top %. */
+.callout {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--m-accent);
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  font-size: 9pt;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--m-font-body);
+}
+
+/* Phone screenshots sit in a slim device frame at natural width. */
+figure.shot--phone { max-width: 300px; margin-inline: auto; }
+figure.shot--phone img {
+  border-radius: 26px;
+  border: 8px solid var(--m-primary);
+}
+
+/* --- tables ------------------------------------------------------------ */
+
+table.ref {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  margin: 1.1em 0 1.4em;
+  font-size: 10.5pt;
+  break-inside: avoid;
+}
+table.ref th {
+  text-align: left;
+  background: var(--m-inset);
+  color: var(--m-primary);
+  font-weight: 600;
+  padding: 0.5rem 0.7rem;
+  border-bottom: 2px solid var(--m-border);
+}
+table.ref td {
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid var(--m-border);
+  vertical-align: top;
+}
+table.ref tr:last-child td { border-bottom: 0; }
+
+/* --- version history appendix ------------------------------------------ */
+
+.release { margin: 0 0 1.8em; break-inside: avoid; }
+.release__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  border-bottom: 1px solid var(--m-border);
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.7rem;
+}
+.release__v { font-family: var(--m-font-display); font-size: 13pt; color: var(--m-primary); }
+.release__date { font-size: 10pt; color: var(--m-muted); }
+.release__tag {
+  margin-left: auto;
+  font-size: 8.5pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--m-accent);
+}
+.release h4 { margin: 0.8em 0 0.25em; }
+.release ul { margin: 0 0 0.6em; padding-left: 1.1rem; }
+.release li { margin-bottom: 0.25em; }
+
+/* --- utilities --------------------------------------------------------- */
+
+.keep-together { break-inside: avoid; }
+.lead { font-size: 12pt; color: var(--m-muted); max-width: var(--m-measure); }
+.op { margin-bottom: 2.2em; }
+
+/* --- print ------------------------------------------------------------- */
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 16mm;
+}
+
+@media print {
+  body { background: #fff; font-size: 10.5pt; }
+  .page {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  /* Chromium cannot bleed into the page margin box, so the cover panel is an
+     inset block by design. 100vh resolves to the printable page height, which
+     keeps it filling the page whatever paper size is used. */
+  .cover {
+    margin: 0;
+    padding: 32mm 22mm;
+    min-height: 100vh;
+  }
+  a { color: inherit; border: 0; }
+  h2, h3, h4 { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+}

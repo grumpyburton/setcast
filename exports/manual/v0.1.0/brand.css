@@ -1,0 +1,11 @@
+/* SetCast colours, from ui/Theme.kt. The orange is darkened so it stays readable on white. */
+:root{--m-primary:#25272a;--m-on-primary:#f1eee7;--m-accent:#b85505;--m-ink:#1c1d20;--m-muted:#5c5a55;--m-page:#e9e7e2;--m-surface:#fff;
+--m-inset:#f4f2ed;--m-border:#d9d4c9;--m-warn-bg:#fff3d6;--m-warn-fg:#6b4a00;--m-warn-border:#ffc533;--m-radius:6px;
+--m-font-display:"Roboto Condensed","Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;--m-font-body:Roboto,"Noto Sans",Arial,sans-serif}
+.cover{border-bottom:10px solid #ff8f2b}
+.pair{display:flex;gap:26px;justify-content:center;align-items:flex-start;break-inside:avoid;margin:1.2em 0 1.5em}
+.pair figure.shot{margin:0;flex:0 1 225px}
+figure.shot--phone{max-width:240px}
+figure.shot--phone img{border-width:5px;border-radius:18px}
+figure.shot--part{max-width:340px;margin-inline:auto}
+@media print{main h2{break-before:auto;margin-top:1.4em}main h2:first-of-type{break-before:page;margin-top:0}.pair figure.shot{flex-basis:185px}figure.shot--phone{max-width:195px}h3+p{break-after:avoid}}
